@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Monthly budget</title>
-<meta name="claude:search" content="A personal monthly budget tracker. Set a budget for the month, upload screenshots of bank transactions, check what Claude read from them, and see what is left. A deep navy banner with glass office towers and serif figures, over a white list of categories and transactions. Also called a spending tracker, expense tracker or budgeting app.">
+<meta name="claude:search" content="A personal monthly budget tracker. Set a budget that runs from payday to payday, upload screenshots of bank transactions, check what Claude read from them, and see what is left. A deep navy banner with glass office towers and serif figures, over a white list of categories and transactions. Also called a spending tracker, expense tracker or budgeting app.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&display=swap">
 <style>
@@ -61,7 +61,7 @@ dialog form{display:grid;gap:16px;margin-top:18px}label{display:grid;gap:5px;fon
 <div class="top">
  <section id="sum" aria-live="polite">
   <svg id="towers" viewBox="0 0 640 460" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#0a2240"/><stop offset="1" stop-color="#24598c"/></linearGradient><linearGradient id="f0" x2="0" y2="1"><stop stop-color="#4a8cc4"/><stop offset="1" stop-color="#174673"/></linearGradient><linearGradient id="f1" x2="0" y2="1"><stop stop-color="#123a64"/><stop offset="1" stop-color="#0a2543"/></linearGradient></defs><path fill="url(#sky)" d="M0 0H640V460H0Z"/><g opacity=".4"><path fill="url(#f0)" d="M250 172L285 150L275 460L215 460Z"/><path d="M257 168L227 460M264 163L239 460M271 159L251 460M278 154L263 460" stroke="#bfe0ff" stroke-opacity="0.34" fill="none"/><path d="M249 179L285 157M248 189L284 169M246 202L284 182M245 216L283 198M243 232L283 214M241 249L282 232M239 266L282 252M236 285L281 272M234 304L280 293M231 325L280 314M229 346L279 337M226 367L278 360M224 390L277 384M221 412L277 409M218 436L276 434" stroke="#061a33" stroke-opacity=".55" stroke-width="2" fill="none"/><path fill="url(#f1)" d="M285 150L310 184L318 460L275 460Z"/><path d="M293 161L289 460M302 173L304 460" stroke="#bfe0ff" stroke-opacity="0.16" fill="none"/><path d="M285 157L310 191M284 169L310 201M284 182L311 213M283 198L311 226M283 214L312 241M282 232L312 257M282 252L313 274M281 272L313 292M280 293L314 311M280 314L314 330M279 337L315 350M278 360L315 371M277 384L316 393M277 409L317 414M276 434L317 437" stroke="#061a33" stroke-opacity=".55" stroke-width="2" fill="none"/><path d="M285 150L275 460" stroke="#d9edff" stroke-opacity=".7" stroke-width="1.5"/><path fill="url(#f0)" d="M500 117L530 95L545 460L490 460Z"/><path d="M508 112L504 460M515 106L518 460M522 100L531 460" stroke="#bfe0ff" stroke-opacity="0.34" fill="none"/><path d="M500 124L530 102M499 135L531 114M499 148L531 127M499 162L532 143M498 178L533 160M498 195L533 178M497 213L534 197M497 232L535 217M496 252L536 238M495 272L537 260M495 293L538 283M494 315L539 306M494 338L540 330M493 361L541 355M492 385L542 380M491 410L543 406M491 435L544 433" stroke="#061a33" stroke-opacity=".55" stroke-width="2" fill="none"/><path fill="url(#f1)" d="M530 95L552 129L585 460L545 460Z"/><path d="M537 106L558 460M545 118L572 460" stroke="#bfe0ff" stroke-opacity="0.16" fill="none"/><path d="M530 102L553 136M531 114L554 146M531 127L555 158M532 143L556 172M533 160L558 188M533 178L559 204M534 197L561 221M535 217L563 240M536 238L565 259M537 260L567 279M538 283L569 299M539 306L571 320M540 330L573 342M541 355L576 365M542 380L578 388M543 406L580 411M544 433L583 435" stroke="#061a33" stroke-opacity=".55" stroke-width="2" fill="none"/><path d="M530 95L545 460" stroke="#d9edff" stroke-opacity=".7" stroke-width="1.5"/></g><g opacity=".8"><path fill="url(#f0)" d="M345 92L392 70L385 460L300 460Z"/><path d="M353 88L314 460M361 85L328 460M368 81L342 460M376 77L357 460M384 74L371 460" stroke="#bfe0ff" stroke-opacity="0.34" fill="none"/><path d="M344 98L392 77M343 108L392 87M342 120L391 100M340 134L391 114M338 149L391 130M336 164L391 147M334 181L390 165M332 199L390 183M330 217L390 203M327 236L389 223M325 256L389 244M322 277L388 266M320 298L388 288M317 319L388 311M314 342L387 334M312 364L387 359M309 388L386 383M306 411L386 408M303 435L385 434" stroke="#061a33" stroke-opacity=".55" stroke-width="2" fill="none"/><path fill="url(#f1)" d="M392 70L425 104L440 460L385 460Z"/><path d="M400 78L399 460M408 87L412 460M417 96L426 460" stroke="#bfe0ff" stroke-opacity="0.16" fill="none"/><path d="M392 77L425 110M392 87L426 120M391 100L426 131M391 114L427 145M391 130L427 159M391 147L428 174M390 165L429 190M390 183L429 207M390 203L430 225M389 223L431 244M389 244L432 263M388 266L433 283M388 288L433 303M388 311L434 324M387 334L435 345M387 359L436 367M386 383L437 390M386 408L438 413M385 434L439 436" stroke="#061a33" stroke-opacity=".55" stroke-width="2" fill="none"/><path d="M392 70L385 460" stroke="#d9edff" stroke-opacity=".7" stroke-width="1.5"/></g><path fill="url(#f0)" d="M455 -8L520 -30L520 460L405 460Z"/><path d="M463 -11L419 460M471 -14L434 460M479 -16L448 460M488 -19L462 460M496 -22L477 460M504 -24L491 460M512 -27L506 460" stroke="#bfe0ff" stroke-opacity="0.34" fill="none"/><path d="M454 -1L520 -22M453 10L520 -11M452 24L520 3M450 39L520 19M448 55L520 36M446 73L520 55M444 92L520 74M442 111L520 95M440 132L520 117M438 153L520 139M435 176L520 162M433 198L520 186M430 222L520 211M428 246L520 236M425 271L520 262M422 296L520 289M420 322L520 316M417 349L520 344M414 376L520 372M411 403L520 401M408 432L520 430" stroke="#061a33" stroke-opacity=".55" stroke-width="2" fill="none"/><path fill="url(#f1)" d="M520 -30L575 4L625 460L520 460Z"/><path d="M529 -24L538 460M538 -19L555 460M548 -13L572 460M557 -7L590 460M566 -2L608 460" stroke="#bfe0ff" stroke-opacity="0.16" fill="none"/><path d="M520 -22L576 11M520 -11L577 22M520 3L578 35M520 19L580 50M520 36L582 66M520 55L584 83M520 74L586 101M520 95L588 120M520 117L590 140M520 139L592 161M520 162L595 183M520 186L597 205M520 211L600 228M520 236L602 252M520 262L605 276M520 289L608 301M520 316L610 326M520 344L613 352M520 372L616 378M520 401L619 405M520 430L622 432" stroke="#061a33" stroke-opacity=".55" stroke-width="2" fill="none"/><path d="M520 -30L520 460" stroke="#d9edff" stroke-opacity=".7" stroke-width="1.5"/></svg>
-  <div class="nav"><h1 id="month"></h1><button class="arrow" id="prev" aria-label="Previous month">‹</button><button class="arrow" id="next" aria-label="Next month">›</button><button id="setb">Set budget</button></div>
+  <div class="nav"><h1 id="month"></h1><button class="arrow" id="prev" aria-label="Previous budget">‹</button><button class="arrow" id="next" aria-label="Next budget">›</button><button id="setb">Set budget</button></div>
   <div><p id="left">–</p><p id="leftcap">Loading your budget…</p></div>
   <div class="end"><div class="bar" id="bar"><i style="width:0"></i></div><p id="spent"></p><p id="pace"></p></div>
  </section>
@@ -94,7 +94,8 @@ dialog form{display:grid;gap:16px;margin-top:18px}label{display:grid;gap:5px;fon
 </main>
 
 <dialog id="bdlg" aria-labelledby="btitle"><h2 id="btitle"></h2><form id="bform">
- <div class="pair"><label>Budget for the month<input id="btotal" inputmode="decimal" autocomplete="off"></label><label>Currency<select id="bcur"><option>GBP<option>EUR<option>USD<option>CAD<option>AUD</select></label></div>
+ <div class="pair"><label>Budget until next payday<input id="btotal" inputmode="decimal" autocomplete="off"></label><label>Currency<select id="bcur"><option>GBP<option>EUR<option>USD<option>CAD<option>AUD</select></label></div>
+ <label>Payday that starts it<input id="bpay" type="date"><span class="soft" style="font-weight:400">Worked out from the 25th. Change it if you were paid on another day.</span></label>
  <div><p><b>Categories</b></p><p class="soft" style="margin-bottom:10px">Limits are optional.</p><div id="bcats"></div><button type="button" class="link" id="badd">Add category</button></div>
  <p id="balloc" class="soft"></p><p id="berr" class="bad" role="alert"></p>
  <div class="acts"><button class="solid">Save budget</button><button type="button" data-close>Cancel</button></div></form></dialog>
@@ -115,13 +116,27 @@ const pad=n=>String(n).padStart(2,'0');
 const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const day=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
 const today=()=>iso(new Date());
-const thisMonth=()=>today().slice(0,7);
 const shift=(m,n)=>{const[y,k]=m.split('-').map(Number);return iso(new Date(y,k-1+n,1)).slice(0,7)};
 const addDays=(s,n)=>{const d=day(s);d.setDate(d.getDate()+n);return iso(d)};
 const gap=(a,b)=>Math.abs(Math.round((day(a)-day(b))/864e5));
 const realDate=s=>/^\d{4}-\d\d-\d\d$/.test(s)&&iso(day(s))===s;
-const monthName=m=>day(m+'-01').toLocaleDateString('en-GB',{month:'long',year:'numeric'});
 const shortDay=s=>day(s).toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+// Budgets run payday to payday. A budget's key is the month it ends in, so '2026-12' starts on November's payday.
+const PAYDAY=25;
+const holidays={};
+function bankHolidays(y){ // England and Wales; one-off extra holidays are handled by correcting the date in the budget form
+ if(holidays[y])return holidays[y];
+ const a=y%19,b=y/100|0,c=y%100,h=(19*a+b-(b>>2)-((b-((b+8)/25|0)+1)/3|0)+15)%30,l=(32+2*(b%4)+2*(c>>2)-h-c%4)%7,m=(a+11*h+22*l)/451|0,q=h+l-7*m+114,easter=iso(new Date(y,(q/31|0)-1,q%31+1));
+ const lastMon=k=>{const d=new Date(y,k,0);d.setDate(d.getDate()-(d.getDay()+6)%7);return iso(d)};
+ return holidays[y]=new Set([addDays(easter,-2),addDays(easter,1),lastMon(5),lastMon(8),y+'-12-25',y+'-12-26',y+'-01-01']);
+}
+const usualPayday=k=>{let d=shift(k,-1)+'-'+PAYDAY;while([0,6].includes(day(d).getDay())||bankHolidays(+d.slice(0,4)).has(d))d=addDays(d,-1);return d};
+let paydays={}; // corrected start dates, by budget key
+const startOf=k=>paydays[k]||usualPayday(k);
+const endOf=k=>addDays(startOf(shift(k,1)),-1);
+const periodOf=d=>{let k=d.slice(0,7);while(d>endOf(k))k=shift(k,1);while(d<startOf(k))k=shift(k,-1);return k};
+const thisPeriod=()=>periodOf(today());
+const periodName=k=>{const a=startOf(k),b=endOf(k),y=b.slice(0,4);return `${shortDay(a)} to ${shortDay(b)}${y===today().slice(0,4)?'':' '+y}`};
 // Money is held in whole pence so sums are exact.
 const pence=v=>{const s=String(v??'').replace(/[£$€,\s]/g,'');return /^\d+(\.\d{1,2})?$|^\.\d{1,2}$/.test(s)?Math.round(Number(s)*100):NaN};
 const plain=p=>(p/100).toFixed(2);
@@ -130,7 +145,7 @@ const START=['Groceries','Eating out','Transport','Bills','Shopping','Fun','Heal
 const opts=(list,sel)=>list.map(o=>{const[v,t]=Array.isArray(o)?o:[o,o];return `<option value="${esc(v)}"${v===sel?' selected':''}>${esc(t)}</option>`}).join('');
 
 let db=null,sample=null,uid=null,loaded=false,ctl=null,unsub=null,undo=null,toastT=0,editing=null,saving=false;
-let month=thisMonth(),months={},cur='GBP',txs=[],review=null;
+let month=thisPeriod(),moved=false,range='',settled=false,months={},cur='GBP',txs=[],review=null;
 const money=p=>{const v=p/100;return new Intl.NumberFormat('en-GB',{style:'currency',currency:cur,minimumFractionDigits:p%100?2:0}).format(v)};
 const txCol=()=>db.collection('data/users/'+uid+'/lists/tx');
 const monthCol=()=>db.collection('data/users/'+uid+'/lists/months');
@@ -142,7 +157,7 @@ const catNames=(m=month)=>{const n=(base(m)?.cats||START.map(name=>({name}))).ma
 const withCat=(list,c)=>c&&!list.includes(c)?[...list,c]:list;
 
 function draw(){
- $('month').textContent=monthName(month);
+ $('month').textContent=periodName(month);
  const b=months[month],s=total(txs),left=b?b.total-s:0;
  $('setb').textContent=b?'Edit budget':'Set budget';
  if(!loaded)return;
@@ -150,12 +165,12 @@ function draw(){
  $('leftcap').textContent=b?(left<0?'over budget':'left to spend'):'spent, no budget set yet';
  $('bar').hidden=!b;
  $('bar').firstChild.style.width=b?Math.max(0,Math.min(100,s/b.total*100))+'%':0;
- $('spent').textContent=b?`${money(s)} spent of ${money(b.total)}`:'Set a budget for this month and your spending comes off it.';
+ $('spent').textContent=b?`${money(s)} spent of ${money(b.total)}`:'Set a budget and your spending comes off it.';
  let pace='';
- if(b&&month===thisMonth()&&left>0){const[y,m]=month.split('-').map(Number),n=new Date(y,m,0).getDate()-new Date().getDate()+1;pace=`That’s ${money(Math.floor(left/n))} a day for the ${n===1?'last day':n+' days left, today included'}.`}
+ if(b&&month===thisPeriod()&&left>0){const pay=addDays(endOf(month),1),n=gap(pay,today()),on=day(pay).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});pace=n===1?`Payday is tomorrow, ${on}.`:`That’s ${money(Math.floor(left/n))} a day for the ${n} days until payday on ${on}.`}
  $('pace').textContent=pace;
  const last=txs.reduce((a,t)=>t.date>a?t.date:a,'');
- $('upto').textContent=last?`${monthName(month).split(' ')[0]} is recorded up to ${shortDay(last)}. Overlap is fine: repeats get spotted.`:'Choose one or more, straight from your banking app.';
+ $('upto').textContent=last?`This budget is recorded up to ${shortDay(last)}. Overlap is fine: repeats get spotted.`:'Choose one or more, straight from your banking app.';
 
  const by={};for(const t of txs)if(t.kind!=='skip')by[t.cat]=(by[t.cat]||0)+effect(t);
  const lim=Object.fromEntries((b?.cats||[]).map(c=>[c.name,c.limit]));
@@ -164,10 +179,10 @@ function draw(){
  $('cats').innerHTML=names.map(n=>{const v=by[n]||0,l=lim[n],over=l&&v>l;
   return `<div class="row"><p><span>${esc(n)}</span><span><b>${money(v)}</b>${l?` <span class="${over?'bad':'soft'}">${over?money(v-l)+' over '+money(l):'of '+money(l)}</span>`:''}</span></p><div class="bar${over?' over':''}"><i style="width:${Math.max(0,Math.min(100,v/(l||top)*100))}%"></i></div></div>`}).join('')||'<p class="soft">Your spending by category appears here after your first upload.</p>';
 
- const end=new Date(+month.slice(0,4),+month.slice(5),0).getDate(),wk=[];
- for(let a=1;a<=end;a+=7){const z=a+7>end?end:a+6;wk.push([a,z,total(txs.filter(t=>+t.date.slice(8)>=a&&+t.date.slice(8)<=z))])}
+ const end=endOf(month),wk=[];
+ for(let a=startOf(month);a<=end;a=addDays(a,7)){const z=addDays(a,6)>end?end:addDays(a,6);wk.push([a,z,total(txs.filter(t=>t.date>=a&&t.date<=z))])}
  const wt=Math.max(1,...wk.map(w=>w[2]));
- $('weeks').innerHTML=wk.map(([a,z,v])=>`<div class="row"><p><span>${a===z?a:a+' to '+z} ${day(month+'-01').toLocaleDateString('en-GB',{month:'short'})}</span><b>${money(v)}</b></p><div class="bar"><i style="width:${Math.max(0,v/wt*100)}%"></i></div></div>`).join('');
+ $('weeks').innerHTML=wk.map(([a,z,v])=>`<div class="row"><p><span>${a===z?shortDay(a):shortDay(a)+' to '+shortDay(z)}</span><b>${money(v)}</b></p><div class="bar"><i style="width:${Math.max(0,v/wt*100)}%"></i></div></div>`).join('');
 
  const o=$('only').value,all=[...new Set([...catNames(),...txs.map(t=>t.cat)])];
  $('only').innerHTML=opts([['','All categories'],...all],all.includes(o)?o:'');
@@ -178,21 +193,21 @@ function drawList(){
  const l=txs.filter(t=>(!o||t.cat===o)&&(!q||(t.name+' '+plain(t.pence)).toLowerCase().includes(q))).sort((a,b)=>b.date.localeCompare(a.date)||a.name.localeCompare(b.name));
  let d='';
  $('list').innerHTML=l.map(t=>{const h=t.date!==d?`<h3 class="day">${day(d=t.date).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})}</h3>`:'';
-  return h+`<button class="tx ${t.kind==='skip'?'skip':''}" data-id="${esc(t.id)}"><span>${esc(t.name)}</span><span>${t.kind==='refund'?'+':''}${money(t.pence)}</span><small>${t.kind==='skip'?'Not counted':esc(t.cat)+(t.kind==='refund'?', refund':'')}</small></button>`}).join('')||`<p class="soft">${txs.length?'Nothing matches that search.':'No transactions in '+monthName(month)+' yet.'}</p>`;
+  return h+`<button class="tx ${t.kind==='skip'?'skip':''}" data-id="${esc(t.id)}"><span>${esc(t.name)}</span><span>${t.kind==='refund'?'+':''}${money(t.pence)}</span><small>${t.kind==='skip'?'Not counted':esc(t.cat)+(t.kind==='refund'?', refund':'')}</small></button>`}).join('')||`<p class="soft">${txs.length?'Nothing matches that search.':'No transactions for '+periodName(month)+' yet.'}</p>`;
 }
 function say(msg,undoFn){clearTimeout(toastT);undo=undoFn||null;$('toast').firstChild.textContent=msg;$('toast').lastChild.hidden=!undo;$('toast').hidden=false;toastT=setTimeout(()=>$('toast').hidden=true,undo?10000:5000)}
 $('toast').lastChild.onclick=async()=>{const f=undo;undo=null;$('toast').hidden=true;try{await f?.()}catch{say('Couldn’t undo that. Try again from the list.')}};
 
 function watchMonth(){
- unsub?.();const m=month;txs=[];loaded=false;$('left').textContent='–';$('leftcap').textContent='Loading your budget…';for(const i of['spent','pace'])$(i).textContent='';draw();
+ unsub?.();const m=month,from=startOf(m),to=endOf(m);range=from+to;txs=[];loaded=false;$('left').textContent='–';$('leftcap').textContent='Loading your budget…';for(const i of['spent','pace'])$(i).textContent='';draw();
  const slow=setTimeout(()=>{if(m===month&&!loaded)$('leftcap').textContent='Still trying to reach your saved data. Check your connection.'},10000);
- unsub=txCol().where('month','==',m).limit(1000).onSnapshot(s=>{
-  if(m!==month)return;
+ unsub=txCol().where('date','>=',from).where('date','<=',to).limit(1000).onSnapshot(s=>{
+  if(m!==month||range!==from+to)return;
   if(s.metadata.fromCache&&s.empty)return;
   clearTimeout(slow);txs=s.docs.map(d=>({...d.data(),id:d.id}));loaded=true;draw();
  },()=>{clearTimeout(slow);if(m===month)$('leftcap').textContent='Your saved data can’t be reached. Reopen the page to try again.'});
 }
-const go=m=>{month=m;watchMonth()};
+const go=m=>{moved=true;month=m;watchMonth()};
 $('prev').onclick=()=>go(shift(month,-1));$('next').onclick=()=>go(shift(month,1));
 $('find').oninput=$('only').onchange=drawList;
 for(const b of document.querySelectorAll('[data-close]'))b.onclick=()=>b.closest('dialog').close();
@@ -201,24 +216,25 @@ const ready=()=>{if(db&&uid)return true;say('Your saved data isn’t available y
 /* Budget */
 const catRow=c=>`<div class="cat"><input class="cn" value="${esc(c.name)}" aria-label="Category name"><input class="cl" value="${c.limit?plain(c.limit).replace('.00',''):''}" inputmode="decimal" placeholder="No limit" aria-label="Limit"><button type="button" aria-label="Remove category">×</button></div>`;
 const alloc=()=>{const s=[...document.querySelectorAll('.cl')].reduce((a,i)=>a+(pence(i.value)||0),0),t=pence($('btotal').value);$('balloc').textContent=s?`Limits add up to ${money(s)}${t?` of ${money(t)}`:''}.`:''};
-$('setb').onclick=()=>{if(!ready())return;const b=base(month);
- $('btitle').textContent='Budget for '+monthName(month);$('btotal').value=b?plain(b.total).replace('.00',''):'';$('bcur').value=cur;
+$('setb').onclick=()=>{if(!ready())return;if(!settled){say('Still loading your settings. Try again in a moment.');return}const b=base(month);
+ $('btitle').textContent='Budget for '+periodName(month);$('btotal').value=b?plain(b.total).replace('.00',''):'';$('bcur').value=cur;$('bpay').value=startOf(month);
  $('bcats').innerHTML=(b?.cats||START.map(name=>({name}))).map(catRow).join('');$('berr').textContent='';alloc();$('bdlg').dataset.m=month;$('bdlg').showModal();$('btotal').focus()};
 $('bform').oninput=alloc;
 $('bcats').onclick=e=>{const b=e.target.closest('button');if(b){b.parentNode.remove();alloc()}};
 $('badd').onclick=()=>{$('bcats').insertAdjacentHTML('beforeend',catRow({name:''}));$('bcats').lastChild.firstChild.focus()};
 $('bform').onsubmit=async e=>{e.preventDefault();if(saving)return;
- const t=pence($('btotal').value),cats=[];let err=t>0?'':'Enter the budget as an amount, like 1500.';
+ const k=$('bdlg').dataset.m,pay=$('bpay').value,t=pence($('btotal').value),cats=[];let err=t>0?'':'Enter the budget as an amount, like 1500.';
+ if(!realDate(pay)||gap(pay,usualPayday(k))>10)err=err||`Choose a payday within 10 days of ${shortDay(usualPayday(k))}.`;
  for(const r of $('bcats').children){const name=r.querySelector('.cn').value.trim(),v=r.querySelector('.cl').value.trim();if(!name)continue;const limit=v?pence(v):null;
   if(Number.isNaN(limit))err=err||`The limit for ${name} isn’t an amount.`;if(cats.some(c=>c.name.toLowerCase()===name.toLowerCase()))err=err||`${name} is listed twice.`;cats.push({name,limit:limit||null})}
  if((($('berr').textContent=err)))return;
- saving=true;try{await monthCol().doc($('bdlg').dataset.m).set({total:t,cats});if($('bcur').value!==cur)await db.doc('data/users/'+uid+'/settings').set({currency:$('bcur').value});$('bdlg').close();say('Budget saved.')}
+ saving=true;try{await monthCol().doc(k).set({total:t,cats});if($('bcur').value!==cur||pay!==startOf(k)){const p={...paydays};if(pay===usualPayday(k))delete p[k];else p[k]=pay;await db.doc('data/users/'+uid+'/settings').set({currency:$('bcur').value,paydays:p})}$('bdlg').close();say('Budget saved.')}
  catch{$('berr').textContent='That didn’t save. Try again.'}finally{saving=false}};
 
 /* One transaction */
-const body=t=>({date:t.date,month:t.date.slice(0,7),name:t.name,pence:t.pence,cat:t.cat,kind:t.kind});
+const body=t=>({date:t.date,name:t.name,pence:t.pence,cat:t.cat,kind:t.kind});
 function openTx(t){editing=t||null;$('ttitle').textContent=t?'Edit transaction':'Add a transaction';
- $('tname').value=t?.name||'';$('tamt').value=t?plain(t.pence):'';$('tdate').value=t?.date||(month===thisMonth()?today():month+'-01');
+ $('tname').value=t?.name||'';$('tamt').value=t?plain(t.pence):'';$('tdate').value=t?.date||(month===thisPeriod()?today():startOf(month));
  $('tcat').innerHTML=opts(withCat(catNames(),t?.cat),t?.cat||'Other');$('tkind').innerHTML=opts(KINDS,t?.kind||'spend');$('tdel').hidden=!t;$('terr').textContent='';$('tdlg').showModal()}
 $('manual').onclick=()=>ready()&&openTx();
 $('list').onclick=e=>{const b=e.target.closest('.tx');if(b)openTx(txs.find(t=>t.id===b.dataset.id))};
@@ -226,7 +242,7 @@ $('tform').onsubmit=async e=>{e.preventDefault();if(saving)return;
  const t={name:$('tname').value.trim(),pence:pence($('tamt').value),date:$('tdate').value,cat:$('tcat').value,kind:$('tkind').value};
  const err=!t.name?'Say who it was paid to.':!(t.pence>0)?'Enter an amount, like 12.50.':!realDate(t.date)?'Choose a date.':'';
  if((($('terr').textContent=err)))return;
- saving=true;try{await(editing?txCol().doc(editing.id):txCol().doc()).set(body(t));$('tdlg').close();say(t.date.slice(0,7)===month?'Saved.':'Saved to '+monthName(t.date.slice(0,7))+'.')}
+ saving=true;try{await(editing?txCol().doc(editing.id):txCol().doc()).set(body(t));$('tdlg').close();say(periodOf(t.date)===month?'Saved.':'Saved to the '+periodName(periodOf(t.date))+' budget.')}
  catch{$('terr').textContent='That didn’t save. Try again.'}finally{saving=false}};
 $('tdel').onclick=async()=>{const t=editing;if(saving)return;saving=true;try{await txCol().doc(t.id).delete();$('tdlg').close();say('Deleted '+t.name+'.',()=>txCol().doc(t.id).set(body(t)))}catch{$('terr').textContent='That didn’t delete. Try again.'}finally{saving=false}};
 
@@ -315,9 +331,9 @@ $('rsave').onclick=async()=>{if(saving||!ready())return;const on=review.rows.fil
  saving=true;$('rsave').disabled=$('rcancel').disabled=true;$('rrows').inert=true;$('rsave').textContent='Saving…';
  // Ids are fixed when the rows are read, so saving again after a failure never doubles anything.
  try{for(let i=0;i<on.length;i+=5)await Promise.all(on.slice(i,i+5).map(r=>txCol().doc(r.id).set(body({...r,name:r.name.trim()}))));
-  review=null;const ms=[...new Set(on.map(r=>r.date.slice(0,7)))].sort();
+  review=null;const ms=[...new Set(on.map(r=>periodOf(r.date)))].sort();
   if(!ms.includes(month))go(ms.at(-1));
-  say(`Saved ${on.length}${ms.length>1?' across '+ms.map(m=>monthName(m).split(' ')[0]).join(' and '):''}.`,async()=>{for(const r of on)await txCol().doc(r.id).delete()});scrollTo({top:0});
+  say(`Saved ${on.length}${ms.length>1?` across ${ms.length} budgets`:''}.`,async()=>{for(const r of on)await txCol().doc(r.id).delete()});scrollTo({top:0});
  }catch{review.warn='Not everything saved. Press Save again; nothing will be added twice.'}
  finally{saving=false;$('rcancel').disabled=false;$('rrows').inert=false;drawReview()}};
 $('choose').onclick=()=>$('file').click();$('file').onchange=e=>read(e.target.files);$('stop').onclick=()=>ctl?.abort();
@@ -327,7 +343,7 @@ addEventListener('dragenter',()=>{depth++;$('up').classList.add('drag')});addEve
 addEventListener('dragover',e=>e.preventDefault());addEventListener('drop',e=>{e.preventDefault();depth=0;$('up').classList.remove('drag');read(e.dataTransfer.files)});
 
 async function start(kept){
- if(kept?.month)month=kept.month;if(kept?.review){review=kept.review}
+ if(kept?.moved&&kept.month){month=kept.month;moved=true}if(kept?.review){review=kept.review}
  draw();
  const use=n=>window.claude?.use?window.claude.use(n).catch(()=>null):Promise.resolve(null);
  use('sample').then(s=>sample=s);
@@ -335,9 +351,12 @@ async function start(kept){
  if(!d||!uid){$('leftcap').textContent='Open this page signed in to Claude to see your budget.';return}
  db=d;drawReview();watchMonth();
  monthCol().onSnapshot(s=>{months=Object.fromEntries(s.docs.map(x=>[x.id,x.data()]));draw()},()=>say('Your saved budgets can’t be reached.'));
- db.doc('data/users/'+uid+'/settings').onSnapshot(s=>{cur=s.data()?.currency||'GBP';draw()},()=>{});
+ db.doc('data/users/'+uid+'/settings').onSnapshot(s=>{
+  cur=s.data()?.currency||'GBP';paydays={...s.data()?.paydays};if(!s.metadata.fromCache)settled=true;
+  if(!moved)month=thisPeriod();
+  if(startOf(month)+endOf(month)!==range)watchMonth();else draw()},()=>{});
 }
-window.claude?.hot?.snapshot?.(()=>({month,review}));
+window.claude?.hot?.snapshot?.(()=>({month,moved,review}));
 if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data);
 }
 </script>
