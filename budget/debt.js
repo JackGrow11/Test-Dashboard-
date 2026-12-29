@@ -22,15 +22,20 @@ function readCalendar(cells) {
 const paid = r => Object.values(r.pay).reduce((a, v) => a + v, 0);
 
 // Follow the calendar month by month from row i0 with a balance of b.
+// pay(i) gives the real total paid in month i when it differs from the calendar.
 // Each month's interest rate is the one the calendar itself implies, so with nothing extra this repeats the calendar.
-function follow(cal, i0, b, { extra = 0, once = 0, stop = 600 } = {}) {
+function follow(cal, i0, b, { extra = 0, once = 0, stop = 600, pay = null } = {}) {
   const { rows, start } = cal, series = [b]; let interest = 0, i = i0, usual = i0 ? paid(rows[Math.min(i0, rows.length) - 1]) : 0;
   while (b > 0 && i < stop) {
     const r = rows[i], prev = i ? rows[Math.min(i, rows.length) - 1].left : start;
-    const rate = r && prev > 0 ? Math.max(0, (r.left - prev + paid(r)) / prev) : 0;
-    usual = r ? Math.max(paid(r), i === rows.length - 1 ? usual : 0) : usual;
+    const rate = b > prev + 1 ? rateAt(cal, b) : rateOf(cal, i);
+    const own = pay ? pay(i) : null;
+    usual = own != null ? own : r ? Math.max(paid(r), i === rows.length - 1 ? usual : 0) : usual;
     const add = b * rate; interest += add; b = Math.max(0, b + add - usual - extra - (i === i0 ? once : 0));
     if (b < 1) b = 0; series.push(b); i++;
   }
   return { series, interest, end: b > 0 ? null : i };
 }
+const rateOf = ({ rows, start }, i) => { const r = rows[i], prev = i ? rows[i - 1]?.left : start; return r && prev > 0 ? Math.max(0, (r.left - prev + paid(r)) / prev) : 0; };
+// Behind the calendar, the debts still open are those the calendar had at the same balance, so use the rate from then.
+const rateAt = (cal, b) => { let m = 0; for (let i = 1; i < cal.rows.length; i++) if (cal.rows[i - 1].left >= b) m = i; return rateOf(cal, m); };
