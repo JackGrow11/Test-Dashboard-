@@ -363,14 +363,14 @@ function drawDebt(){
  $('dfacts').innerHTML=f.map(([n,t])=>`<div><p class="n">${esc(n)}</p><p>${esc(t)}</p></div>`).join('');
  const next=R.filter(x=>x.k>=now&&x.note&&x.k!==r?.k).slice(0,4);
  $('dnext').innerHTML=next.map(x=>`<div><p class="n">${esc(label(x.k,true))}</p><p class="soft">${esc(x.note)}</p></div>`).join('');$('dnexth').hidden=!next.length;
- $('dcal').innerHTML=R.map(x=>{const past=x.k<now,all=Object.keys(x.pay).every(n=>debtDone(x.k,n));return `<details data-k="${x.k}"${openK.has(x.k)?' open':''}><summary><span>${esc(label(x.k))}${x.k===now?' <b>now</b>':all?' <span class="soft">paid</span>':''}</span><span>${money(paid(x))}</span><span class="soft">${round(x.left)} left</span></summary>${Object.entries(x.pay).map(([n,p])=>tickRow(x.k,'debt:'+n,n,p,debtDone(x.k,n))).join('')}${x.buffer?`<p class="soft">Into your buffer: ${money(x.buffer)}</p>`:''}${x.note?`<p class="soft">${esc(x.note)}</p>`:''}</details>`}).join('');
+ $('dcal').innerHTML=R.map(x=>{const past=x.k<now,all=Object.keys(x.pay).every(n=>debtDone(x.k,n));return `<details data-k="${x.k}"${openK.has(x.k)?' open':''}><summary><span>${esc(label(x.k))}${x.k===now?' <b>now</b>':all?' <span class="soft">paid</span>':''}</span><span>${money(paid(x))}</span><span class="soft">${round(x.left)} left</span></summary>${Object.entries(x.pay).map(([n,p])=>tickRow(x.k,'debt:'+n,n,p,debtDone(x.k,n))).join('')}${x.buffer?`<p class="soft">Planned buffer, not in your monthly budget: ${money(x.buffer)}</p>`:''}${x.note?`<p class="soft">${esc(x.note)}</p>`:''}</details>`}).join('');
  const link=/^https:\/\/claude\.ai\//.test(cal.url||'');$('dsheet').hidden=!link;if(link)$('dsheet').href=cal.url;
  $('dwhen').textContent=cal.at?`Copied from your Debt Payoff Plan on ${shortDay(cal.at)}.`:'';
  if(view==='debt')scene();
 }
 const openK=new Set();
 $('dcal').addEventListener('toggle',e=>{const k=e.target.dataset.k;if(k)openK[e.target.open?'add':'delete'](k)},true);
-const tickRow=(k,id,name,p,on,sub='')=>`<div class="tick${on?' on':''}"><input type="checkbox" data-k="${k}" data-id="${esc(id)}" aria-label="${esc(name)} paid"${on?' checked':''}><button class="nm" data-edit="${esc(id)}"${/^(debt:|buffer)/.test(id)?' disabled':''}>${esc(name)}${sub?`<small>${esc(sub)}</small>`:''}</button><b>${money(p)}</b></div>`;
+const tickRow=(k,id,name,p,on,sub='')=>`<div class="tick${on?' on':''}"><input type="checkbox" data-k="${k}" data-id="${esc(id)}" aria-label="${esc(name)} paid"${on?' checked':''}><button class="nm" data-edit="${esc(id)}"${id.startsWith('debt:')?' disabled':''}>${esc(name)}${sub?`<small>${esc(sub)}</small>`:''}</button><b>${money(p)}</b></div>`;
 async function tick(e){
  const c=e.target;if(c.type!=='checkbox'||!c.dataset.id)return;const k=c.dataset.k;if(!ready()){c.checked=!c.checked;return}
  // One write at a time for each budget's ticks; the next click builds on the last.
@@ -406,11 +406,10 @@ const regCol=()=>db.collection('data/users/'+uid+'/lists/regular');
 const itemsIn=k=>regular.filter(t=>(!t.only||t.only===k)&&(!t.from||t.from<=k)&&(!t.to||t.to>=k));
 const itemDone=t=>ticks(month)[t.id]??billed(txs,t.name,t.pence,t.pence*.25);
 function due(t){const d=t.day;if(!d)return'';const s=startOf(month);if(t.group==='income'&&d===PAYDAY)return s;for(const k of[s.slice(0,7),shift(s.slice(0,7),1)]){const[y,m]=k.split('-').map(Number),x=k+'-'+pad(Math.min(d,new Date(y,m,0).getDate()));if(x>=s&&x<=endOf(month))return x}return''}
-// Savings items marked as part of the plan's buffer replace that much of it, so it isn't counted twice.
-const bufferLeft=(r,l)=>Math.max(0,(r?.buffer||0)-l.reduce((a,t)=>a+(t.buffer?t.pence:0),0));
+// The debt plan's own buffer is left out: the budget counts only savings the person has listed.
 function sums(k=month){
  const l=itemsIn(k),r=calRow(k),g={};for(const[id]of GROUPS){const m=l.filter(t=>t.group===id);g[id]={all:m.reduce((a,t)=>a+t.pence,0),done:m.filter(itemDone).reduce((a,t)=>a+t.pence,0)}}
- if(r){for(const[n,p]of Object.entries(r.pay)){g.debt.all+=p;if(debtDone(k,n))g.debt.done+=p}const f=bufferLeft(r,l);if(f){g.savings.all+=f;if(ticks(k).buffer)g.savings.done+=f}}
+ if(r){for(const[n,p]of Object.entries(r.pay)){g.debt.all+=p;if(debtDone(k,n))g.debt.done+=p}}
  const out=['home','bills','savings','debt','other'].reduce((a,x)=>({all:a.all+g[x].all,done:a.done+g[x].done}),{all:0,done:0});
  return{g,out,l,r,daily:months[k]?.total||0,income:g.income.all};
 }
@@ -426,16 +425,15 @@ function drawBudget(){
  $('reg').innerHTML=GROUPS.map(([id,t])=>{
   const m=l.filter(x=>x.group===id).sort((a,b)=>(due(a)||'9').localeCompare(due(b)||'9')||b.pence-a.pence),auto=[];
   if(r&&id==='debt')for(const[n,p]of Object.entries(r.pay))auto.push(tickRow(month,'debt:'+n,n,p,debtDone(month,n),'From your debt calendar'));
-  if(bufferLeft(r,l)&&id==='savings')auto.push(tickRow(month,'buffer','Buffer',bufferLeft(r,l),!!ticks(month).buffer,'From your debt calendar'));
   if(!m.length&&!auto.length)return'';
-  return `<h3 class="day grp"><span>${names[id]||t}</span><span>${money(g[id].all)}</span></h3>`+auto.join('')+m.map(x=>tickRow(month,x.id,x.name,x.pence,itemDone(x),[due(x)?shortDay(due(x)):'',x.buffer?'Part of your debt plan’s buffer':'',x.only?'just this month':''].filter(Boolean).join(', '))).join('')}).join('');
+  return `<h3 class="day grp"><span>${names[id]||t}</span><span>${money(g[id].all)}</span></h3>`+auto.join('')+m.map(x=>tickRow(month,x.id,x.name,x.pence,itemDone(x),[due(x)?shortDay(due(x)):'',x.only?'just this month':''].filter(Boolean).join(', '))).join('')}).join('');
  $('reg').innerHTML+=`<h3 class="day grp"><span>Everyday spending</span><span>${money(daily)}</span></h3><div class="tick"><i></i><button class="nm" data-edit="everyday">${daily?'Change this budget':'Set this budget'}<small>Your transactions come off this</small></button><b>${money(spent)} spent</b></div>`;
  if(!l.length)$('reg').insertAdjacentHTML('afterbegin',`<p class="soft" style="margin:12px 0">${regIn?'Nothing here yet. Add your pay, rent, bills and savings by hand, or upload screenshots that show them.':'Loading…'}</p>`);
 }
 function openItem(t){if(!ready())return;iEdit=t||null;$('ititle').textContent=t?'Edit '+t.name:'Add to your monthly budget';$('iname').value=t?.name||'';$('iamt').value=t?plain(t.pence):'';$('igroup').innerHTML=opts(GROUPS,t?.group||'bills');$('iday').value=t?.day||'';$('ionce').checked=!!t?.only;$('idel').hidden=!t;$('ierr').textContent='';$('idlg').showModal()}
 $('iadd').onclick=()=>openItem();
 $('reg').onclick=e=>{const b=e.target.closest('.nm:not(:disabled)');if(b?.dataset.edit==='everyday')$('setb').click();else if(b)openItem(regular.find(t=>t.id===b.dataset.edit))};
-const itemBody=t=>({name:t.name,pence:t.pence,group:t.group,day:t.day||null,only:t.only||null,from:t.from||null,to:t.to||null,...(t.buffer&&t.group==='savings'?{buffer:true}:{})});
+const itemBody=t=>({name:t.name,pence:t.pence,group:t.group,day:t.day||null,only:t.only||null,from:t.from||null,to:t.to||null});
 $('iform').onsubmit=async e=>{e.preventDefault();if(saving)return;
  const dv=$('iday').value.trim(),t={...iEdit,name:$('iname').value.trim(),pence:pence($('iamt').value),group:$('igroup').value,day:dv?Number(dv):null,only:$('ionce').checked?(iEdit?.only||month):null,from:iEdit?iEdit.from:month};
  const err=!t.name?'Give it a name.':!(t.pence>0)?'Enter an amount, like 850.':t.day&&!(Number.isInteger(t.day)&&t.day>=1&&t.day<=31)?'The day should be 1 to 31.':'';if((($('ierr').textContent=err)))return;
